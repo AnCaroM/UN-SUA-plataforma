@@ -1,0 +1,42 @@
+# Qwen3 weights with explicit JSON tool schemas and non-thinking generation.
+# No weights are stored in this repository.
+FROM qwen3:4b
+TEMPLATE """{{- if or .System .Tools }}<|im_start|>system
+{{ .System }}
+{{- if .Tools }}
+# Tools
+You may call functions to answer the user. Function signatures:
+<tools>
+{{- range .Tools }}
+{"type":"function","function":{{ .Function | json }}}
+{{- end }}
+</tools>
+For each function call return a JSON object within <tool_call></tool_call> tags:
+<tool_call>
+{"name": "function_name", "arguments": {}}
+</tool_call>
+{{- end }}<|im_end|>
+{{ end }}
+{{- range .Messages }}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ .Content }}{{ range .ToolCalls }}
+<tool_call>
+{"name":"{{ .Function.Name }}","arguments":{{ .Function.Arguments }}}
+</tool_call>
+{{ end }}<|im_end|>
+{{ else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{ end }}
+{{- end }}<|im_start|>assistant
+<think>
+</think>
+
+"""
+PARAMETER temperature 0
+PARAMETER num_ctx 8192
+
+PARSER qwen3

@@ -1,0 +1,201 @@
+/* UN-SUA · módulo Medidor. El medidor dibujado usa los tokens --unsua-medidor-*
+   (objeto físico, igual en ambos temas); el resto, los tokens semánticos.
+   El movimiento sigue a la última muestra: se detiene sin intercambio, con una
+   muestra vieja y con «Sin movimiento». */
+
+/* ── Origen de una cifra ─────────────────────────────────────────────── */
+.medidor-origen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.125rem 0.5rem 0.125rem 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-bg-weak-50);
+  box-shadow: 0 0 0 1px var(--color-stroke-soft-200);
+  font-size: var(--text-label-xs);
+  line-height: var(--text-label-xs--line-height);
+  font-weight: 500;
+  color: var(--color-text-sub-600);
+  white-space: nowrap;
+}
+.medidor-origen > svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
+
+/* ── Medidor dibujado ────────────────────────────────────────────────── */
+.medidor {
+  --medidor-vuelta: 3s;
+  --medidor-pulso: 2s;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+.medidor-carcasa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  border-radius: 1.75rem;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.08), transparent 40%),
+    var(--unsua-medidor-carcasa);
+  box-shadow: inset 0 0 0 1px var(--unsua-medidor-carcasa-borde), 0 18px 32px -20px rgb(0 0 0 / 0.55);
+}
+.medidor-placa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem clamp(0.75rem, 3vw, 1.25rem) 0.875rem;
+  border-radius: 0.75rem;
+  background-color: var(--unsua-medidor-placa);
+  color: var(--unsua-medidor-placa-texto);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+.medidor-cabecera {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-label-xs);
+  line-height: var(--text-label-xs--line-height);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.medidor-constante { text-transform: none; letter-spacing: 0.02em; }
+.medidor-cabecera-sub { font-weight: 500; color: var(--unsua-medidor-placa-sub); letter-spacing: 0.02em; text-transform: none; }
+.medidor-electronico .medidor-cabecera { color: var(--unsua-medidor-carcasa-texto); }
+
+/* Registro de tambores: cinco cifras y las décimas. */
+.medidor-registro { display: flex; align-items: center; gap: 0.5rem; }
+.medidor-tambores { display: inline-flex; align-items: center; gap: 0.1875rem; }
+.medidor-tambor {
+  position: relative;
+  display: inline-block;
+  width: clamp(1.5rem, 7vw, 2rem);
+  height: clamp(2.125rem, 9.5vw, 2.75rem);
+  overflow: hidden;
+  border-radius: 0.3125rem;
+  background: linear-gradient(180deg, var(--unsua-medidor-tambor-sombra) 0%, var(--unsua-medidor-tambor) 22%, var(--unsua-medidor-tambor) 78%, var(--unsua-medidor-tambor-sombra) 100%);
+  color: var(--unsua-medidor-tambor-cifra);
+  font-size: clamp(1.125rem, 5vw, 1.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.medidor-tambor.is-decima {
+  background: linear-gradient(180deg, var(--unsua-medidor-decima-sombra) 0%, var(--unsua-medidor-decima) 22%, var(--unsua-medidor-decima) 78%, var(--unsua-medidor-decima-sombra) 100%);
+  color: var(--unsua-medidor-decima-cifra);
+  box-shadow: 0 0 0 2px var(--unsua-medidor-tambor);
+}
+.medidor-tambor-cinta {
+  display: flex;
+  height: 1000%;
+  flex-direction: column;
+  transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.medidor-tambor-cinta > span, .medidor-tambor-vacio {
+  display: flex;
+  height: 10%;
+  align-items: center;
+  justify-content: center;
+}
+.medidor-tambor-vacio { height: 100%; opacity: 0.6; }
+.medidor-tambores[data-quieto] .medidor-tambor-cinta { transition: none; }
+.medidor-coma { font-size: 1.5rem; font-weight: 700; line-height: 1; align-self: flex-end; }
+.medidor-unidad { font-size: var(--text-label-md); font-weight: 600; }
+
+/* Disco de Ferraris visto de canto por la ventana, con su marca negra. */
+.medidor-ventana {
+  width: 100%;
+  padding: 0.3125rem;
+  border-radius: 9999px;
+  background-color: var(--unsua-medidor-ranura);
+}
+.medidor-disco {
+  position: relative;
+  height: 0.875rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--unsua-medidor-disco);
+}
+.medidor-disco-pista { position: absolute; inset: 0; transform: translateX(46%); }
+.medidor-disco-marca {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8%;
+  background-color: var(--unsua-medidor-disco-marca);
+}
+.medidor-flecha { font-size: 1.125rem; line-height: 1; font-weight: 700; color: var(--unsua-medidor-placa-sub); }
+
+/* Media vuelta a la vista y media por detrás, como el disco real. */
+@keyframes medidor-giro {
+  0% { transform: translateX(-10%); }
+  50%, 100% { transform: translateX(110%); }
+}
+.medidor-convencional[data-anima] .medidor-disco-pista {
+  animation: medidor-giro var(--medidor-vuelta) linear infinite;
+}
+.medidor-convencional[data-sentido='atras'] .medidor-disco-pista { animation-direction: reverse; }
+
+/* Medidor electrónico: LCD con los registros 1.8.0 y 2.8.0 y LED de pulsos. */
+.medidor-lcd {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.625rem;
+  background-color: var(--unsua-medidor-lcd);
+  color: var(--unsua-medidor-lcd-texto);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.25);
+  font-variant-numeric: tabular-nums;
+}
+.medidor-lcd-fila {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem;
+  color: var(--unsua-medidor-lcd-apagado);
+}
+.medidor-lcd-fila .medidor-lcd-valor, .medidor-lcd-fila .medidor-lcd-codigo, .medidor-lcd-fila .medidor-lcd-unidad { color: var(--unsua-medidor-lcd-texto); }
+.medidor-lcd-codigo { font-size: var(--text-label-sm); font-weight: 600; }
+.medidor-lcd-flecha { font-size: 0.75rem; }
+.medidor-lcd-fila[data-activa] .medidor-lcd-flecha { color: var(--unsua-medidor-lcd-texto); }
+.medidor-lcd-valor { justify-self: end; font-size: clamp(1.25rem, 5.5vw, 1.625rem); font-weight: 700; letter-spacing: 0.04em; }
+.medidor-lcd-unidad { font-size: var(--text-label-xs); font-weight: 600; }
+.medidor-pie {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: var(--text-label-xs);
+  font-weight: 500;
+  color: var(--unsua-medidor-carcasa-texto);
+}
+.medidor-led {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--unsua-medidor-led-apagado);
+}
+@keyframes medidor-pulso {
+  0%, 12% { background-color: var(--unsua-medidor-led); box-shadow: 0 0 10px var(--unsua-medidor-led); }
+  20%, 100% { background-color: var(--unsua-medidor-led-apagado); box-shadow: none; }
+}
+.medidor-electronico[data-anima] .medidor-led { animation: medidor-pulso var(--medidor-pulso) steps(1, end) infinite; }
+.medidor-electronico[data-anima][data-movimiento='reducido'] .medidor-led { animation-timing-function: ease-in-out; }
+
+/* Sin movimiento: la persona lo pidió o el sistema prefiere menos movimiento y aún no eligió. */
+.medidor[data-movimiento='ninguno'] * { animation: none !important; transition: none !important; }
+
+/* ── Flujos del momento ──────────────────────────────────────────────── */
+.medidor-flujo { position: relative; padding-left: 1.375rem; }
+.medidor-flujo::before {
+  content: '';
+  position: absolute;
+  left: 0.875rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 0.25rem;
+  border-radius: 9999px;
+  background-color: var(--medidor-flujo-color, var(--color-stroke-soft-200));
+}

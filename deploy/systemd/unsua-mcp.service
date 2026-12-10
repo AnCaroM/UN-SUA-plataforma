@@ -1,0 +1,20 @@
+[Unit]
+Description=UN-SUA conector MCP (consulta y registro desde Claude)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=un-sua
+WorkingDirectory=/home/un-sua/UN-SUA
+# UNSUA_MCP_AUTH, UNSUA_MCP_HOST, UNSUA_MCP_ISSUER, UNSUA_MCP_AUD, UNSUA_MCP_EMAILS, UNSUA_MCP_ESCRITURA (ver docs/mcp.md).
+EnvironmentFile=/home/un-sua/UN-SUA/data/conector.env
+ExecStart=/home/un-sua/UN-SUA/.venv/bin/python -m unsua.conector --http
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

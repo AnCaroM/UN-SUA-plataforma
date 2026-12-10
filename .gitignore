@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.coverage
+htmlcov/
+
+# Local measurements and acquisition state
+data/*
+!data/.gitkeep
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.collector.lock
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Node and Next.js
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# OS/editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

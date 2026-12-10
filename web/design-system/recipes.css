@@ -1,0 +1,417 @@
+/* UN-SUA · recetas de composición.
+   Clases para lo que los componentes de web/ui no cubren: tarjetas,
+   indicadores, la banda de página y la tarjeta destacada. */
+
+/* Tarjeta: superficie blanca con borde fino. No reacciona al cursor; una
+   tarjeta que navega usa además `.unsua-card-link`. */
+.unsua-card {
+  position: relative;
+  border-radius: var(--radius-card);
+  background-color: var(--color-bg-white-0);
+  box-shadow: var(--shadow-card);
+}
+.unsua-card-link {
+  transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+}
+.unsua-card-link:hover {
+  box-shadow: var(--shadow-card-raised);
+  transform: translateY(-1px);
+}
+
+/* Tarjeta destacada: una por vista, para la cifra que resume la página.
+   Verde de marca fijo en ambos temas, texto blanco y resplandor solar. */
+.unsua-card-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-color: var(--color-unsua-verde-oscuro);
+  background-image:
+    radial-gradient(22rem 14rem at 100% 0%, rgb(255 195 36 / 0.28), transparent 70%),
+    linear-gradient(135deg, var(--color-unsua-verde-oscuro) 40%, var(--color-unsua-verde) 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -16px rgb(7 87 53 / 0.6);
+}
+.unsua-card-feature .unsua-card-feature-muted {
+  color: #cfe6d3;
+}
+
+/* Icono en pastilla para indicadores. El tono dice de dónde sale el dato. */
+.unsua-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-primary-lighter);
+  color: var(--color-primary-base);
+}
+.unsua-chip > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.unsua-chip[data-tone='sol'] {
+  background-color: var(--color-away-lighter);
+  color: var(--color-warning-base);
+}
+.unsua-chip[data-tone='panel'] {
+  background-color: color-mix(in srgb, var(--color-chart-1) 12%, transparent);
+  color: var(--color-chart-1);
+}
+.unsua-chip[data-tone='neutro'] {
+  background-color: var(--color-bg-weak-50);
+  color: var(--color-text-sub-600);
+}
+.unsua-chip[data-tone='destacado'] {
+  background-color: var(--color-unsua-amarillo);
+  color: var(--color-unsua-verde-oscuro);
+}
+
+/* Banda de página: título del módulo sobre el paisaje del isotipo. */
+.unsua-banda {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background-image: var(--unsua-banda-cielo);
+  box-shadow: inset 0 0 0 1px var(--color-stroke-soft-200);
+}
+.unsua-banda-paisaje {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(62%, 40rem);
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+}
+.unsua-banda-paisaje .sol { fill: var(--unsua-banda-sol); }
+.unsua-banda-paisaje .monte-1 { fill: var(--unsua-banda-monte-1); }
+.unsua-banda-paisaje .monte-2 { fill: var(--unsua-banda-monte-2); }
+.unsua-banda-paisaje .monte-3 { fill: var(--unsua-banda-monte-3); }
+@media (max-width: 40rem) {
+  .unsua-banda-paisaje { opacity: 0.45; }
+  .unsua-banda-paisaje .sol { display: none; }
+}
+
+/* Opción seleccionable: tarjeta que envuelve un radio nativo oculto
+   (`<input type="radio" class="sr-only">`). La elegida lleva anillo verde y
+   check (`.unsua-option-check`, al final de la línea del título). Para elegir entre pocas opciones visuales,
+   como el tema o el logotipo. */
+.unsua-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-bg-white-0);
+  box-shadow: var(--shadow-card);
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: box-shadow 200ms ease-out;
+}
+.unsua-option:hover {
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--color-stroke-sub-300);
+}
+.unsua-option:has(input:checked) {
+  box-shadow: 0 0 0 2px var(--color-primary-base);
+}
+.unsua-option:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary-base);
+  outline-offset: 3px;
+}
+.unsua-option-check {
+  display: none;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: var(--color-primary-base);
+  color: var(--color-text-white-0);
+}
+.unsua-option-check > svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.unsua-option:has(input:checked) .unsua-option-check {
+  display: flex;
+}
+
+/* Pestañas de una vista: separan sus módulos para ver uno a la vez. Botones
+   con `role="tab"` dentro de un `role="tablist"`; la elegida lleva
+   `aria-selected="true"`. */
+.unsua-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: inset 0 -1px 0 0 var(--color-stroke-soft-200);
+}
+.unsua-tabs::-webkit-scrollbar { display: none; }
+.unsua-tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  font-size: var(--text-label-md);
+  line-height: var(--text-label-md--line-height);
+  font-weight: 500;
+  color: var(--color-text-sub-600);
+  box-shadow: inset 0 -2px 0 0 transparent;
+  cursor: pointer;
+  transition: color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.unsua-tab > svg { width: 1.125rem; height: 1.125rem; }
+.unsua-tab:hover { color: var(--color-text-strong-950); }
+.unsua-tab[aria-selected='true'] {
+  color: var(--color-text-strong-950);
+  box-shadow: inset 0 -2px 0 0 var(--color-primary-base);
+}
+.unsua-tab[aria-selected='true'] > svg { color: var(--color-primary-base); }
+@media (max-width: 39.99rem) {
+  .unsua-tabs { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 0; }
+  .unsua-tab {
+    min-height: 3.5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem;
+    font-size: var(--text-label-xs);
+    line-height: 1.2;
+    text-align: center;
+  }
+  .unsua-tab > svg { width: 1.25rem; height: 1.25rem; }
+}
+.unsua-tab:focus-visible {
+  outline: 2px solid var(--color-primary-base);
+  outline-offset: -2px;
+  border-radius: 0.5rem;
+}
+
+/* Sección: tarjeta de un módulo, con aire entre título, controles y contenido.
+   Se usa con `.unsua-card` (ver `app/components/section.tsx`). */
+.unsua-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem 1rem;
+  scroll-margin-top: 4.5rem;
+}
+@media (min-width: 40rem) {
+  .unsua-section { gap: 1.75rem; padding: 2rem; }
+}
+
+/* Dato con explicación: cifra sobre fondo neutro, para grupos de 2 a 4. */
+.unsua-dato {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem 1.125rem;
+  border-radius: 0.875rem;
+  background-color: var(--color-bg-weak-50);
+}
+
+/* Valor de una medición que abre su histórico. El elegido lleva
+   `aria-pressed="true"`. */
+.unsua-valor {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.3125rem 0.625rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-bg-white-0);
+  box-shadow: 0 0 0 1px var(--color-stroke-soft-200);
+  font-size: var(--text-label-sm);
+  line-height: var(--text-label-sm--line-height);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-text-strong-950);
+  cursor: pointer;
+  transition: box-shadow 150ms ease-out, background-color 150ms ease-out;
+}
+.unsua-valor > span { font-weight: 400; color: var(--color-text-sub-600); }
+.unsua-valor:hover { box-shadow: 0 0 0 1px var(--color-stroke-sub-300); background-color: var(--color-bg-weak-50); }
+.unsua-valor[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px var(--color-primary-base);
+  background-color: var(--color-primary-lighter);
+}
+/* En columnas angostas (tres valores por fila en el móvil). */
+.unsua-valor-compacto {
+  max-width: 100%;
+  padding: 0.25rem 0.4375rem;
+  font-size: var(--text-label-xs);
+  line-height: var(--text-label-xs--line-height);
+}
+.unsua-valor:focus-visible { outline: 2px solid var(--color-primary-base); outline-offset: 2px; }
+
+/* Menú de módulos en pantallas de menos de 1024 px (`MobileBar` en
+   app-shell.tsx). Botón y opciones con 44 px de alto como mínimo. */
+.unsua-menu-boton {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.875rem;
+  border-radius: 0.625rem;
+  background-color: var(--color-bg-white-0);
+  box-shadow: 0 0 0 1px var(--color-stroke-soft-200);
+  font-size: var(--text-label-sm);
+  font-weight: 500;
+  color: var(--color-text-strong-950);
+  cursor: pointer;
+}
+.unsua-menu-boton > svg { width: 1.25rem; height: 1.25rem; }
+.unsua-menu-boton[aria-expanded='true'] { box-shadow: 0 0 0 2px var(--color-primary-base); }
+.unsua-menu-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100dvh - 3.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-stroke-soft-200);
+  background-color: var(--color-bg-weak-25);
+  box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.25);
+}
+.unsua-menu-item {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.875rem;
+  transition: background-color 150ms ease-out;
+}
+.unsua-menu-item:hover { background-color: var(--color-bg-weak-50); }
+.unsua-menu-item[aria-current='page'] { background-color: var(--color-bg-white-0); box-shadow: var(--shadow-card); }
+.unsua-menu-item:focus-visible, .unsua-menu-boton:focus-visible { outline: 2px solid var(--color-primary-base); outline-offset: 2px; }
+
+/* Periodo en el móvil: botones iguales en rejilla (`PeriodBar`). */
+.unsua-periodo {
+  min-height: 2.75rem;
+  border-radius: 0.625rem;
+  background-color: var(--color-bg-white-0);
+  box-shadow: 0 0 0 1px var(--color-stroke-soft-200);
+  font-size: var(--text-label-sm);
+  font-weight: 500;
+  color: var(--color-text-sub-600);
+  cursor: pointer;
+}
+.unsua-periodo[aria-pressed='true'] {
+  background-color: var(--color-bg-weak-50);
+  box-shadow: 0 0 0 2px var(--color-primary-base);
+  color: var(--color-text-strong-950);
+}
+.unsua-periodo:focus-visible { outline: 2px solid var(--color-primary-base); outline-offset: 2px; }
+
+/* Mascota: el sol del favicon aprobado (`components/mascota.tsx`, kit en
+   `Animaciones/`). Solo se mueven los rayos, con los valores del kit; el
+   rostro queda fijo. El pivote es el centro del disco. `listo` y `error`
+   suenan una vez y siguen en reposo. */
+.unsua-mascota { position: relative; display: inline-block; flex-shrink: 0; }
+.unsua-mascota img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; pointer-events: none; }
+.unsua-mascota-rayos { transform-origin: 49.48% 63.82%; will-change: transform; }
+.unsua-mascota-reposo .unsua-mascota-rayos { animation: mascota-reposo 3.6s ease-in-out infinite; }
+.unsua-mascota-escuchando .unsua-mascota-rayos { animation: mascota-escuchando 3.2s ease-in-out infinite; }
+.unsua-mascota-pensando .unsua-mascota-rayos { animation: mascota-pensando 8s linear infinite; }
+.unsua-mascota-respondiendo .unsua-mascota-rayos { animation: mascota-respondiendo 2.4s ease-in-out infinite; }
+.unsua-mascota-listo .unsua-mascota-rayos { animation: mascota-listo 2.7s ease-in-out, mascota-reposo 3.6s ease-in-out 2.7s infinite; }
+.unsua-mascota-error .unsua-mascota-rayos { animation: mascota-error 3s ease-in-out, mascota-reposo 3.6s ease-in-out 3s infinite; }
+.unsua-mascota-quieta .unsua-mascota-rayos { animation: none; }
+@keyframes mascota-reposo { 50% { transform: scale(1.008); } }
+@keyframes mascota-escuchando { 50% { transform: rotate(0.75deg) scale(1.018); } }
+@keyframes mascota-pensando { to { transform: rotate(360deg); } }
+@keyframes mascota-respondiendo { 25%, 75% { transform: scale(1.026); } }
+@keyframes mascota-listo { 50% { transform: scale(1.045); } }
+@keyframes mascota-error { 50% { transform: scale(0.968); } }
+@media (prefers-reduced-motion: reduce) { .unsua-mascota-rayos { animation: none !important; } }
+
+/* Gráfica interactiva (`components/history-chart.tsx`): barra de controles,
+   zona de acercamiento, navegador del periodo y pantalla completa. */
+.unsua-grafica-boton {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  color: var(--color-text-sub-600);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 150ms, color 150ms;
+}
+.unsua-grafica-boton::-webkit-details-marker { display: none; }
+.unsua-grafica-boton svg { width: 1.125rem; height: 1.125rem; }
+.unsua-grafica-boton:hover:not(:disabled) { background: var(--color-bg-weak-50); color: var(--color-text-strong-950); }
+.unsua-grafica-boton:focus-visible { outline: 2px solid var(--color-primary-base); outline-offset: 2px; }
+.unsua-grafica-boton:disabled { color: var(--color-text-disabled-300); cursor: default; }
+.unsua-grafica-boton[aria-pressed="true"], .unsua-grafica-menu[open] > .unsua-grafica-boton { background: var(--color-primary-lighter); color: var(--color-primary-base); }
+.unsua-grafica-enlace { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--color-primary-base); font-weight: 500; cursor: pointer; }
+.unsua-grafica-enlace:hover { text-decoration: underline; }
+.unsua-grafica-pista::after { content: "Arrastra para acercar · Ctrl + rueda · doble clic para ver todo"; color: var(--color-text-soft-400); }
+.unsua-grafica-lienzo { touch-action: pan-y; user-select: none; cursor: crosshair; border-radius: 0.5rem; }
+.unsua-grafica-lienzo:focus-visible { outline: 2px solid var(--color-primary-base); outline-offset: 4px; }
+.unsua-grafica-mover { cursor: grab; }
+.unsua-grafica-mover:active { cursor: grabbing; }
+.unsua-grafica-zona {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  border-radius: 0.25rem;
+  background: var(--color-primary-alpha-10);
+  box-shadow: inset 0 0 0 1px var(--color-primary-alpha-24);
+}
+.unsua-grafica-navegador {
+  position: relative;
+  height: 0.875rem;
+  margin-left: 4.5625rem; /* alineado con el área de trazado (margen + eje Y) */
+  margin-right: 0.75rem;
+  border-radius: 999px;
+  background: var(--color-bg-weak-50);
+  box-shadow: inset 0 0 0 1px var(--color-stroke-soft-200);
+  cursor: pointer;
+  touch-action: none;
+}
+.unsua-grafica-navegador span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--color-primary-alpha-24);
+  box-shadow: inset 0 0 0 1px var(--color-primary-base);
+  cursor: grab;
+}
+.unsua-grafica-menu { position: relative; }
+.unsua-grafica-menu-lista {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.25rem);
+  z-index: 30;
+  display: grid;
+  min-width: 13rem;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  background: var(--color-bg-white-0);
+  box-shadow: var(--shadow-card-raised);
+}
+.unsua-grafica-menu-lista button { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.625rem; border-radius: 0.375rem; font-size: 0.8125rem; color: var(--color-text-strong-950); text-align: left; cursor: pointer; }
+.unsua-grafica-menu-lista button:hover, .unsua-grafica-menu-lista button:focus-visible { background: var(--color-bg-weak-50); outline: none; }
+.unsua-grafica-menu-lista svg { width: 1rem; height: 1rem; color: var(--color-text-sub-600); }
+.unsua-grafica-grande { background: var(--color-bg-white-0); padding: 1.25rem 1.5rem; overflow: auto; }
+.unsua-grafica-capa { position: fixed; inset: 0; z-index: 60; }
+@media (pointer: coarse) {
+  .unsua-grafica-boton { width: 2.5rem; height: 2.5rem; }
+  .unsua-grafica-pista::after { content: "Desliza para acercar una zona · pellizca"; }
+  .unsua-grafica-navegador { height: 1.25rem; }
+}

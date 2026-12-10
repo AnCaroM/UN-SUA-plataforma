@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="UNSUA: energía solar y naturaleza"><defs><linearGradient id="miniSun" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#FFCB24"/><stop offset="1" stop-color="#FF9914"/></linearGradient></defs><circle cx="32" cy="33" r="24" fill="url(#miniSun)"/>
+<path d="M32 2 L36 9 H28 Z M9 11 L16 15 L12 19 Z M55 11 L52 19 L48 15 Z M2 31 L9 28 V35 Z M62 31 L55 35 V28 Z" fill="#FFB21C"/>
+<path d="M22 29h7 M35 29h7 M32 31v9 M27 44h10" stroke="white" stroke-width="3.7" stroke-linecap="round" fill="none"/>
+<path d="M8 51 L19 42 L36 42 L28 51 Z" fill="#0782DA" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M29 51 L38 42 L54 42 L46 51 Z" fill="#0753B6" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M7 58 Q18 50 29 57 Q41 48 58 58" fill="none" stroke="#086B3A" stroke-width="5.6" stroke-linecap="round"/>
+</svg>

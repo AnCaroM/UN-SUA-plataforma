@@ -1,0 +1,27 @@
+{
+  "name": "UNSUA",
+  "short_name": "UNSUA",
+  "description": "Monitoreo inteligente para un futuro más solar",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAF7",
+  "theme_color": "#075735",
+  "icons": [
+    {
+      "src": "/assets/iconos/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/iconos/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/iconos/unsua-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

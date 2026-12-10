@@ -1,0 +1,5 @@
+/* La apariencia viene de design-system/. Aquí solo va configuración de documento. */
+html { color-scheme: light dark; }
+html.light { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { min-width: 320px; }

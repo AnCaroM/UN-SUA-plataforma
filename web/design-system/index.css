@@ -1,0 +1,25 @@
+/* UN-SUA design system · punto de entrada.
+   Orden: Tailwind → base (escalas y tipografía) → tema UN-SUA → recetas.
+   Referencia de uso: design-system/README.md */
+@import 'tailwindcss';
+@import './base.css';
+@import './fonts.css';
+@import './tokens.css';
+@import './foundations.css';
+@import './recipes.css';
+@source '../ui';  /* componentes propios de UN-SUA */
+
+/* Variante `dark:`. Sigue el tema elegido en Personalización (`.dark` o
+   `.light` en <html>) y, si no hay elección, la apariencia del sistema.
+   `.dark` y `.light` también funcionan en un contenedor, para vistas previas;
+   un `.light` dentro de un `.dark` vuelve a claro. */
+@custom-variant dark {
+  &:where(.dark, .dark *):not(:where(.dark .light, .dark .light *)) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not(:where(.light, .light *)) {
+      @slot;
+    }
+  }
+}

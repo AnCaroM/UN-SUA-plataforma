@@ -1,0 +1,8 @@
+[Unit]
+Description=UN-SUA: reconecta el Wi-Fi si deja de alcanzar el router
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/unsua-wifi-vigia
+TimeoutStartSec=50

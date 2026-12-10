@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "UN-SUA: consultar hist\u00f3rico SAJ",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unsua.saj",
+      "args": [
+        "read",
+        "--hours",
+        "1"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

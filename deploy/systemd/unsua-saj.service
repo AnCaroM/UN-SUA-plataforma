@@ -1,0 +1,20 @@
+[Unit]
+Description=UN-SUA SAJ R6 and SEC-C read-only collector (Modbus TCP or RS485)
+# The SEC-C is read over the local network: start once the network is up.
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=un-sua
+SupplementaryGroups=dialout
+WorkingDirectory=/home/un-sua/UN-SUA
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/un-sua/UN-SUA/.venv/bin/python -m unsua.saj collect
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

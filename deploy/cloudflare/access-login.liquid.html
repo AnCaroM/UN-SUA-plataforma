@@ -1,0 +1,39 @@
+<!--
+  Página de inicio de sesión de Cloudflare Access con el estilo de UN-SUA.
+  Requiere Zero Trust de pago (Pay-as-you-go o Enterprise): en el plan gratuito
+  no hay plantillas HTML. Instrucciones: docs/acceso-remoto-cloudflare.md.
+  Reglas de Cloudflare: un solo <cf-access-authbox>, sin JavaScript, recursos
+  externos solo por HTTPS. Las imágenes salen de panel.un-sua.online/marca,
+  que debe tener su aplicación de Access con política Bypass.
+-->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · {{ app_name | default: "UN-SUA" }}</title>
+<style>
+  :root { color-scheme: light; --verde: #075735; --texto: #11382d; --sub: #525252; --suave: #6b6b6b; --linea: #e8e8e8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; display: flex; align-items: center; padding: 48px max(16px, 6vw); font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); background: #fcfefb url("https://panel.un-sua.online/marca/unsua-hero-background.webp") right bottom / cover no-repeat; }
+  main { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 16px; background: #ffffff; box-shadow: 0 24px 48px -24px rgb(17 56 45 / 0.25), 0 0 0 1px rgb(17 56 45 / 0.06); }
+  img.logo { width: 168px; height: auto; display: block; }
+  h1 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.025em; }
+  p { margin: 0; font-size: 15px; line-height: 22px; color: var(--sub); }
+  .aviso { padding: 10px 12px; border-radius: 10px; background: #fff3e2; color: #7a3d00; font-size: 14px; line-height: 20px; }
+  footer { padding-top: 16px; border-top: 1px solid var(--linea); font-size: 12px; line-height: 16px; color: var(--suave); }
+  @media (max-width: 640px) { body { align-items: flex-start; background-position: 70% bottom; } main { padding: 24px; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="https://panel.un-sua.online/marca/unsua-horizontal-color.png" alt="UN-SUA" width="168" height="52">
+  <h1>Inicia sesión</h1>
+  <p>Monitorización fotovoltaica{% if org %} · {{ org }}{% endif %}. Escribe tu correo autorizado y te enviaremos un código de un solo uso.</p>
+  {% if message.text %}<p class="aviso">{{ message.text }}</p>{% endif %}
+  <cf-access-authbox></cf-access-authbox>
+  <footer>Acceso solo para correos autorizados. Si necesitas entrar, pide acceso al equipo del proyecto. · Universidad Nacional de Colombia</footer>
+</main>
+</body>
+</html>

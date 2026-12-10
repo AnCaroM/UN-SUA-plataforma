@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Símbolo UN-SUA">
+  <g fill="none" stroke="#c89425" stroke-width="2.7" stroke-linecap="round">
+    <path d="M40 4v10M17 17l6 6M63 17l-6 6M7 39h9M64 39h9"/>
+    <path d="M11 31a31 31 0 0 1 16-18M69 31a31 31 0 0 0-16-18"/>
+    <path d="M12 48a30 30 0 0 0 4 11M68 48a30 30 0 0 1-4 11"/>
+  </g>
+  <path d="M20 43a20 20 0 0 1 40 0c0 2.2-.4 4.4-1 6H21a20 20 0 0 1-1-6Z" fill="#daa12e"/>
+  <path d="M8 51c7-6 13-7 20-3 5 3 8 5 13 4 4-1 7-4 12-5 7-2 13 0 19 5-3 13-16 23-32 23S11 64 8 51Z" fill="#073d30"/>
+  <path d="M11 54c12-5 19 11 30 5 12-7 20-12 29-8M13 62c12-3 20 9 29 6 10-3 18-11 26-10" fill="none" stroke="#f8f5ec" stroke-width="2.3"/>
+  <path d="m42 58 7-7m2 13 9-11M29 64l8-7" fill="none" stroke="#f8f5ec" stroke-width="1.8"/>
+</svg>

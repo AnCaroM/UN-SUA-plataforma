@@ -1,0 +1,80 @@
+/* Superficie translúcida (aviso, ítem activo del menú y tooltip de las gráficas).
+   Los valores --glass-* cambian con el tema y están en tokens.css. */
+@utility vidrio {
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  background-image: var(--glass-fill);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Entrada suave de un aviso: sube 4 px mientras aparece. */
+@utility aparecer {
+  animation: unsua-aparecer 200ms ease-out both;
+}
+@keyframes unsua-aparecer {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aparecer { animation: none; }
+}
+
+body {
+  background-color: var(--color-bg-white-0);
+  color: var(--color-text-strong-950);
+  font-family: var(--font-sans);
+  font-size: var(--text-paragraph-sm);
+  line-height: var(--text-paragraph-sm--line-height);
+  letter-spacing: var(--text-paragraph-sm--letter-spacing);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* UN-SUA: los títulos van en Inter Bold, el mismo dibujo del logotipo
+   (Inter ExtraBold). El peso y el tracking vienen de los tokens
+   `--text-title-*`; aquí solo se fija la familia para h1..h6 nativos. */
+.text-title-h1,
+.text-title-h2,
+.text-title-h3,
+.text-title-h4,
+.text-title-h5,
+.text-title-h6,
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-synthesis: none;
+}
+
+/* Foco visible por defecto para enlaces y controles nativos. Los componentes
+   del sistema traen su propio anillo de foco y anulan este contorno. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-primary-base);
+    outline-offset: 2px;
+  }
+}
+
+/* Pantallas táctiles: objetivos de al menos 44 px (Apple HIG, WCAG 2.5.5) y
+   campos con letra de 16 px para que iOS no amplíe la página al escribir.
+   Va sin capa para ganar a las utilidades de Tailwind de los componentes. */
+@media (pointer: coarse) {
+  button:not(.unsua-sin-minimo),
+  select,
+  [role='tab'],
+  a.unsua-tactil {
+    min-height: 44px;
+  }
+  .unsua-boton-icono,
+  .unsua-valor,
+  .inicio-rotulo-boton {
+    min-width: 44px;
+  }
+  summary { padding-block: 0.75rem; }
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .unsua-valor { justify-content: center; }
+}

@@ -1,0 +1,456 @@
+/* UN-SUA · tokens.
+   Los componentes de web/ui leen tokens semánticos (bg-*, text-*,
+   stroke-*, primary-*, estados). Aquí se les da el valor de la marca UN-SUA.
+   Los nueve colores `unsua-*` vienen del kit visual (Logo/guia/unsua-tokens.css)
+   y no cambian con el tema; el resto se deriva de ellos.
+   Regla: en la interfaz se usan los tokens semánticos, no los hex. */
+
+@theme static {
+  /* ── Marca (kit visual) ─────────────────────────────────────────────── */
+  --color-unsua-verde: #086b3a;
+  --color-unsua-verde-oscuro: #075735;
+  --color-unsua-verde-claro: #299a31;
+  --color-unsua-azul: #075fc3;
+  --color-unsua-azul-claro: #0788e8;
+  --color-unsua-amarillo: #ffc324;
+  --color-unsua-naranja: #ff9410;
+  --color-unsua-fondo: #f8faf7;
+  --color-unsua-texto: #11382d;
+
+  /* ── Neutros: grises puros. Claro es blanco y oscuro es negro; el verde
+     queda para la marca y la acción, no para los fondos. ─────────────────── */
+  --color-gray-950: #0a0a0a;
+  --color-gray-900: #121212;
+  --color-gray-850: #171717;
+  --color-gray-800: #222222;
+  --color-gray-700: #2e2e2e;
+  --color-gray-600: #525252;
+  --color-gray-500: #6b6b6b;
+  --color-gray-400: #a3a3a3;
+  --color-gray-300: #d4d4d4;
+  --color-gray-200: #e8e8e8;
+  --color-gray-100: #f2f2f2;
+  --color-gray-50: #fafafa;
+  --color-gray-0: #ffffff;
+  --color-gray-alpha-24: #a3a3a33d;
+  --color-gray-alpha-16: #a3a3a329;
+  --color-gray-alpha-10: #a3a3a31a;
+  --color-black-alpha-24: #0a0a0a3d;
+  --color-black-alpha-16: #0a0a0a29;
+  --color-black-alpha-10: #0a0a0a1a;
+
+  /* ── Texto, trazos y superficies (tema claro) ───────────────────────── */
+  --color-text-strong-950: var(--color-unsua-texto);
+  --color-text-soft-400: var(--color-neutral-500);
+  --color-stroke-soft-200: var(--color-neutral-200);
+  --color-stroke-strong-950: var(--color-unsua-verde-oscuro);
+  /* Acción principal: Button primary y FancyButton. */
+  --color-bg-strong-950: var(--color-unsua-verde-oscuro);
+  --color-bg-surface-800: var(--color-unsua-verde);
+  --color-fancy-ring-neutral: #05472b;
+
+  /* ── Primario y marca ───────────────────────────────────────────────── */
+  --color-primary-base: var(--color-unsua-verde);
+  --color-primary-dark: var(--color-unsua-verde-oscuro);
+  --color-primary-darker: #05472b;
+  --color-primary-light: #cfe6d3;
+  --color-primary-lighter: #eaf3e9;
+  --color-primary-alpha-24: #086b3a3d;
+  --color-primary-alpha-16: #086b3a29;
+  --color-primary-alpha-10: #086b3a1a;
+  --color-brand-base: var(--color-unsua-verde);
+  --color-brand-hover: var(--color-unsua-verde-oscuro);
+  --color-brand-focus: var(--color-unsua-verde-oscuro);
+  --color-brand-soft: var(--color-unsua-verde-claro);
+
+  /* ── Estados. `base` es legible como texto sobre `lighter` (≥ 4,5:1) ── */
+  --color-success-dark: #05472b;
+  --color-success-base: var(--color-unsua-verde);
+  --color-success-light: #c9e7cc;
+  --color-success-lighter: #eaf5ea;
+  --color-warning-dark: #7a3d00;
+  --color-warning-base: #ad5600;
+  --color-warning-light: #ffddb0;
+  --color-warning-lighter: #fff3e2;
+  --color-away-dark: #6b4a00;
+  --color-away-base: #856100;
+  --color-away-light: #ffe9a6;
+  --color-away-lighter: #fff8e1;
+  --color-error-base: var(--color-red-700);
+
+  /* ── Series de gráficas: orden fijo. Las cuatro primeras se distinguen
+     entre sí en cualquier combinación (daltonismo incluido), en claro y oscuro. */
+  --color-flow-import: #c62828;
+  --color-flow-generation: #b58a00;
+  --color-flow-export: #147d42;
+  --color-flow-demand: #7b35c8;
+  --color-chart-1: #075fc3; /* panel */
+  --color-chart-2: #e07a00; /* sol */
+  --color-chart-3: #086b3a; /* tierra */
+  --color-chart-4: #c4317a; /* flor */
+  --color-chart-5: #b88a00; /* ámbar: solo barras; las líneas usan hasta cuatro series */
+
+  /* ── Tipografía ─────────────────────────────────────────────────────── */
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --text-title-h1--font-weight: 700;
+  --text-title-h2--font-weight: 700;
+  --text-title-h3--font-weight: 700;
+  --text-title-h4--font-weight: 700;
+  --text-title-h5--font-weight: 700;
+  --text-title-h6--font-weight: 700;
+  --text-title-h7--font-weight: 700;
+  --text-title-h1--letter-spacing: -0.03em;
+  --text-title-h2--letter-spacing: -0.03em;
+  --text-title-h3--letter-spacing: -0.025em;
+  --text-title-h4--letter-spacing: -0.025em;
+  --text-title-h5--letter-spacing: -0.02em;
+  --text-title-h6--letter-spacing: -0.02em;
+  --text-title-h7--letter-spacing: -0.015em;
+  --text-label-xl--letter-spacing: -0.015em;
+  --text-label-lg--letter-spacing: -0.015em;
+  --text-label-md--letter-spacing: -0.011em;
+  --text-label-sm--letter-spacing: -0.006em;
+  --text-label-xs--letter-spacing: 0em;
+  --text-label-2xs--letter-spacing: 0.005em;
+  --text-paragraph-xl--letter-spacing: -0.015em;
+  --text-paragraph-lg--letter-spacing: -0.015em;
+  --text-paragraph-md--letter-spacing: -0.011em;
+  --text-paragraph-sm--letter-spacing: -0.006em;
+  --text-paragraph-xs--letter-spacing: 0em;
+
+  /* ── Radios y sombras propios ───────────────────────────────────────── */
+  --radius-card: 1rem;
+  --radius-frame: 1.25rem;
+  --shadow-card: 0 1px 2px 0 #11382d0a, 0 0 0 1px #11382d0f;
+  --shadow-card-raised: 0 12px 24px -12px #11382d29, 0 2px 4px 0 #11382d0f, 0 0 0 1px #11382d0f;
+}
+
+:root {
+  /* Superficie translúcida de Alert y del ítem activo del menú. */
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0));
+  --glass-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.8), 0 0 0 1px rgb(17 56 45 / 0.08), 0 1px 2px 0 rgb(17 56 45 / 0.06);
+
+  /* Banda de página: cielo, resplandor del sol y montículos del isotipo. */
+  --unsua-banda-cielo: linear-gradient(100deg, #fcfefb 0%, #f4fbf6 56%, #fef8e9 100%);
+  --unsua-banda-sol: #fde4a3;
+  --unsua-banda-monte-1: #d9ebdd;
+  --unsua-banda-monte-2: #a7d4a0;
+  --unsua-banda-monte-3: #075735;
+  /* Cielo de la página de inicio (escenario del panel armado). */
+  --unsua-cielo: #edf3f9;
+  --unsua-cielo-nube: #ffffff;
+  --unsua-cielo-azul: #cfe0f3;
+  --unsua-cielo-sol: #fde7b0;
+  --unsua-cielo-trazo: #11382d59;
+
+  /* Capas del módulo fotovoltaico (ilustración; iguales en ambos temas). */
+  --unsua-modulo-marco: #c9ced4;
+  --unsua-modulo-marco-canto: #8e979f;
+  --unsua-modulo-vidrio: #e8f1fb4d;
+  --unsua-modulo-eva: #ffffffa6;
+  --unsua-modulo-celda: #0d2347;
+  --unsua-modulo-celda-brillo: #2a5aa6;
+  --unsua-modulo-cinta: #c9d3df;
+  --unsua-modulo-posterior: #f4f5f2;
+  --unsua-modulo-caja: #1f1f1f;
+  /* Medidor de energía (ilustración de un objeto físico; igual en ambos temas).
+     Placa y tambores como los de un medidor electromecánico; pantalla LCD y LED
+     de pulsos como los de uno electrónico. Texto sobre placa y LCD ≥ 7:1. */
+  --unsua-medidor-carcasa: #262626;
+  --unsua-medidor-carcasa-borde: #3d3d3d;
+  --unsua-medidor-carcasa-texto: #d4d4d4;
+  --unsua-medidor-placa: #ebe6d8;
+  --unsua-medidor-placa-texto: #2e2a22;
+  --unsua-medidor-placa-sub: #5c564a;
+  --unsua-medidor-tambor: #1c1c1c;
+  --unsua-medidor-tambor-sombra: #000000;
+  --unsua-medidor-tambor-cifra: #f5f5f5;
+  --unsua-medidor-decima: #fafafa;
+  --unsua-medidor-decima-cifra: #1c1c1c;
+  --unsua-medidor-decima-sombra: #cfcfcf;
+  --unsua-medidor-ranura: #121212;
+  --unsua-medidor-disco: linear-gradient(180deg, #8d9196 0%, #e8eaec 45%, #c3c6ca 60%, #8d9196 100%);
+  --unsua-medidor-disco-marca: #111111;
+  --unsua-medidor-lcd: #c5d3bb;
+  --unsua-medidor-lcd-texto: #17240f;
+  --unsua-medidor-lcd-apagado: #17240f26;
+  --unsua-medidor-led: #ff3b30;
+  --unsua-medidor-led-apagado: #4a1d1a;
+  /* Velo sobre fotos con texto blanco encima (≥ 4,5:1 en cualquier zona de la foto). */
+  --unsua-velo: linear-gradient(100deg, rgb(4 14 28 / 0.9) 0%, rgb(4 14 28 / 0.72) 55%, rgb(4 14 28 / 0.35) 100%);
+}
+
+/* ── Tema oscuro ──────────────────────────────────────────────────────────
+   Los tokens base ya invierten superficies y texto sobre la rampa de neutros.
+   Aquí solo va lo que UN-SUA define distinto. El mismo bloque se repite para
+   `.dark` (tema forzado) y para la preferencia del sistema. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --color-text-strong-950: #f5f5f5;
+    --color-text-sub-600: #b0b0b0;
+    --color-text-soft-400: #8a8a8a;
+    --color-stroke-sub-300: var(--color-neutral-500);
+    --color-stroke-strong-950: #57c785;
+    --color-bg-strong-950: #57c785;
+    --color-bg-surface-800: #7bd6a0;
+    --color-fancy-ring-neutral: #3dae6c;
+    --color-fancy-ring-primary: #3dae6c;
+
+    --color-primary-base: #57c785;
+    --color-primary-dark: #3dae6c;
+    --color-primary-darker: #2f9659;
+    --color-primary-light: #57c78529;
+    --color-primary-lighter: #57c7851a;
+    --color-primary-alpha-24: #57c7853d;
+    --color-primary-alpha-16: #57c78529;
+    --color-primary-alpha-10: #57c7851a;
+    --color-brand-base: #57c785;
+    --color-brand-hover: #7bd6a0;
+    --color-brand-focus: #7bd6a0;
+    --color-brand-soft: #3dae6c;
+
+    --color-success-dark: #7bd6a0;
+    --color-success-base: #3fb873;
+    --color-success-light: #57c78529;
+    --color-success-lighter: #57c7851a;
+    --color-warning-dark: #ffb964;
+    --color-warning-base: #f08a12;
+    --color-warning-light: #ff94103d;
+    --color-warning-lighter: #ff941029;
+    --color-away-dark: #ffd466;
+    --color-away-base: #e0aa1f;
+    --color-away-light: #ffc3243d;
+    --color-away-lighter: #ffc32429;
+
+    --color-flow-import: #ff7272;
+    --color-flow-generation: #f4d03f;
+    --color-flow-export: #57d68d;
+    --color-flow-demand: #c18bff;
+    --color-chart-1: #3d88db;
+    --color-chart-2: #d47c1e;
+    --color-chart-3: #187a48;
+    --color-chart-4: #d94a96;
+    --color-chart-5: #a88417;
+
+    --shadow-card: 0 0 0 1px #ffffff14;
+    --shadow-card-raised: 0 12px 24px -12px #00000066, 0 0 0 1px #ffffff1a;
+
+    --glass-bg: rgb(18 18 18 / 0.72);
+    --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+    --glass-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.07);
+
+    --unsua-banda-cielo: linear-gradient(100deg, #121212 0%, #161616 56%, #241f12 100%);
+    --unsua-banda-sol: #ffc32426;
+    --unsua-banda-monte-1: #1c1f1d;
+    --unsua-banda-monte-2: #1f3a2a;
+    --unsua-banda-monte-3: #086b3a;
+
+    --unsua-cielo: #0c1219;
+    --unsua-cielo-nube: #1a222e;
+    --unsua-cielo-azul: #0f2742;
+    --unsua-cielo-sol: #3a2e12;
+    --unsua-cielo-trazo: #ffffff4d;
+  }
+}
+.dark {
+  --color-text-strong-950: #f5f5f5;
+  --color-text-sub-600: #b0b0b0;
+  --color-text-soft-400: #8a8a8a;
+  --color-stroke-sub-300: var(--color-neutral-500);
+  --color-stroke-strong-950: #57c785;
+  --color-bg-strong-950: #57c785;
+  --color-bg-surface-800: #7bd6a0;
+  --color-fancy-ring-neutral: #3dae6c;
+  --color-fancy-ring-primary: #3dae6c;
+
+  --color-primary-base: #57c785;
+  --color-primary-dark: #3dae6c;
+  --color-primary-darker: #2f9659;
+  --color-primary-light: #57c78529;
+  --color-primary-lighter: #57c7851a;
+  --color-primary-alpha-24: #57c7853d;
+  --color-primary-alpha-16: #57c78529;
+  --color-primary-alpha-10: #57c7851a;
+  --color-brand-base: #57c785;
+  --color-brand-hover: #7bd6a0;
+  --color-brand-focus: #7bd6a0;
+  --color-brand-soft: #3dae6c;
+
+  --color-success-dark: #7bd6a0;
+  --color-success-base: #3fb873;
+  --color-success-light: #57c78529;
+  --color-success-lighter: #57c7851a;
+  --color-warning-dark: #ffb964;
+  --color-warning-base: #f08a12;
+  --color-warning-light: #ff94103d;
+  --color-warning-lighter: #ff941029;
+  --color-away-dark: #ffd466;
+  --color-away-base: #e0aa1f;
+  --color-away-light: #ffc3243d;
+  --color-away-lighter: #ffc32429;
+
+  --color-flow-import: #ff7272;
+  --color-flow-generation: #f4d03f;
+  --color-flow-export: #57d68d;
+  --color-flow-demand: #c18bff;
+  --color-chart-1: #3d88db;
+  --color-chart-2: #d47c1e;
+  --color-chart-3: #187a48;
+  --color-chart-4: #d94a96;
+  --color-chart-5: #a88417;
+
+  --shadow-card: 0 0 0 1px #ffffff14;
+  --shadow-card-raised: 0 12px 24px -12px #00000066, 0 0 0 1px #ffffff1a;
+
+  --glass-bg: rgb(18 18 18 / 0.72);
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04));
+  --glass-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.07);
+
+  --unsua-banda-cielo: linear-gradient(100deg, #121212 0%, #161616 56%, #241f12 100%);
+  --unsua-banda-sol: #ffc32426;
+  --unsua-banda-monte-1: #1c1f1d;
+  --unsua-banda-monte-2: #1f3a2a;
+  --unsua-banda-monte-3: #086b3a;
+
+  --unsua-cielo: #0c1219;
+  --unsua-cielo-nube: #1a222e;
+  --unsua-cielo-azul: #0f2742;
+  --unsua-cielo-sol: #3a2e12;
+  --unsua-cielo-trazo: #ffffff4d;
+}
+
+/* ── Tema claro forzado ───────────────────────────────────────────────────
+   `.light` en <html> (elegido en Personalización) o en un contenedor. Restablece
+   todo lo que cambia el tema oscuro, para ganarle a la preferencia del sistema.
+   Si añades un token al tema oscuro (aquí o en base.css), añade aquí su valor claro. */
+.light {
+  --color-fancy-button-shine: var(--color-static-white);
+  --color-fancy-ring-neutral: #05472b;
+  --color-fancy-ring-primary: var(--color-primary-base);
+  --color-fancy-drop-neutral: #1b1c1d7a;
+  --color-fancy-drop-primary: #0e121b3d;
+  --color-fancy-bg-basic: var(--color-static-white);
+  --color-fancy-text-basic: var(--color-static-black);
+  --color-fancy-ring-basic: var(--color-neutral-200);
+  --color-fancy-drop-basic: transparent;
+  --color-bg-strong-950: var(--color-unsua-verde-oscuro);
+  --color-bg-surface-800: var(--color-unsua-verde);
+  --color-bg-sub-300: var(--color-neutral-300);
+  --color-bg-soft-200: var(--color-neutral-200);
+  --color-bg-weak-50: var(--color-neutral-50);
+  --color-bg-weak-25: var(--color-neutral-50);
+  --color-bg-white-0: var(--color-neutral-0);
+  --color-bg-titled-frame: var(--color-neutral-50);
+  --color-text-strong-950: var(--color-unsua-texto);
+  --color-text-sub-600: var(--color-neutral-600);
+  --color-text-soft-400: var(--color-neutral-500);
+  --color-text-disabled-300: var(--color-neutral-300);
+  --color-text-white-0: var(--color-neutral-0);
+  --color-stroke-strong-950: var(--color-unsua-verde-oscuro);
+  --color-stroke-sub-300: var(--color-neutral-300);
+  --color-stroke-soft-200: var(--color-neutral-200);
+  --color-stroke-white-0: var(--color-neutral-0);
+  --color-faded-dark: var(--color-neutral-800);
+  --color-faded-base: var(--color-neutral-500);
+  --color-faded-light: var(--color-neutral-200);
+  --color-faded-lighter: var(--color-neutral-100);
+  --color-information-dark: var(--color-gray-950);
+  --color-information-base: var(--color-gray-500);
+  --color-information-light: var(--color-gray-200);
+  --color-information-lighter: var(--color-gray-50);
+  --color-warning-dark: #7a3d00;
+  --color-warning-base: #ad5600;
+  --color-warning-light: #ffddb0;
+  --color-warning-lighter: #fff3e2;
+  --color-error-dark: var(--color-red-950);
+  --color-error-base: var(--color-red-700);
+  --color-error-light: var(--color-red-200);
+  --color-error-lighter: var(--color-red-50);
+  --color-success-dark: #05472b;
+  --color-success-base: var(--color-unsua-verde);
+  --color-success-light: #c9e7cc;
+  --color-success-lighter: #eaf5ea;
+  --color-away-dark: #6b4a00;
+  --color-away-base: #856100;
+  --color-away-light: #ffe9a6;
+  --color-away-lighter: #fff8e1;
+  --color-feature-dark: var(--color-purple-950);
+  --color-feature-base: var(--color-purple-500);
+  --color-feature-light: var(--color-purple-200);
+  --color-feature-lighter: var(--color-purple-50);
+  --color-verified-dark: var(--color-sky-950);
+  --color-verified-base: var(--color-sky-500);
+  --color-verified-light: var(--color-sky-200);
+  --color-verified-lighter: var(--color-sky-50);
+  --color-highlighted-dark: var(--color-pink-950);
+  --color-highlighted-base: var(--color-pink-500);
+  --color-highlighted-light: var(--color-pink-200);
+  --color-highlighted-lighter: var(--color-pink-50);
+  --color-stable-dark: var(--color-teal-950);
+  --color-stable-base: var(--color-teal-500);
+  --color-stable-light: var(--color-teal-200);
+  --color-stable-lighter: var(--color-teal-50);
+  --color-brand-base: var(--color-unsua-verde);
+  --color-brand-hover: var(--color-unsua-verde-oscuro);
+  --color-brand-focus: var(--color-unsua-verde-oscuro);
+  --color-flow-import: #c62828;
+  --color-flow-generation: #b58a00;
+  --color-flow-export: #147d42;
+  --color-flow-demand: #7b35c8;
+  --color-chart-1: #075fc3;
+  --color-chart-2: #e07a00;
+  --color-chart-3: #086b3a;
+  --color-chart-4: #c4317a;
+  --color-chart-5: #b88a00;
+  --color-primary-base: var(--color-unsua-verde);
+  --color-primary-darker: #05472b;
+  --color-primary-dark: var(--color-unsua-verde-oscuro);
+  --color-primary-light: #cfe6d3;
+  --color-primary-lighter: #eaf3e9;
+  --color-primary-alpha-10: #086b3a1a;
+  --color-overlay-gray: #3333333d;
+  --color-overlay-slate: #2b303b3d;
+  --color-overlay: var(--color-overlay-gray);
+  --color-social-apple: #000000;
+  --color-social-twitter: #010101;
+  --color-social-github: #24292f;
+  --color-social-notion: #1e2226;
+  --color-social-tidal: #000000;
+  --color-social-amazon: #353e47;
+  --color-social-zendesk: #16140d;
+  --shadow-complex-12: 0 80px 80px -40px rgba(23, 23, 23, 0.04), 0 48px 48px -24px rgba(23, 23, 23, 0.04);
+  --shadow-complex: 0 20px 20px -10px rgba(23, 23, 23, 0.04), 0 10px 10px -5px rgba(23, 23, 23, 0.04), 0 6px 6px -3px rgba(23, 23, 23, 0.04), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1px rgba(23, 23, 23, 0.08), 0 -1px 1px -0.5px rgba(23, 23, 23, 0.06) inset;
+  --shadow-complex-2: 0 10px 10px -5px rgba(23, 23, 23, 0.02), 0 6px 6px -3px rgba(23, 23, 23, 0.04), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1px rgba(23, 23, 23, 0.02);
+  --shadow-complex-4: 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1px rgba(23, 23, 23, 0.02);
+  --shadow-complex-5: 0 0 6px 0 rgba(255, 255, 255, 0.24) inset, 0 40px 40px -20px rgba(23, 23, 23, 0.06), 0 10px 10px -5px rgba(23, 23, 23, 0.06), 0 6px 6px -3px rgba(23, 23, 23, 0.04), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04);
+  --shadow-complex-6: 0 40px 40px -20px rgba(23, 23, 23, 0.06), 0 10px 10px -5px rgba(23, 23, 23, 0.06), 0 6px 6px -3px rgba(23, 23, 23, 0.04), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 6px 0 rgba(255, 255, 255, 0.24) inset;
+  --shadow-complex-7: 0 1px 2px 0 rgba(14, 18, 27, 0.24), 0 0 0 1px #335cff;
+  --shadow-complex-8: 0 20px 20px -10px rgba(23, 23, 23, 0), 0 10px 10px -5px rgba(23, 23, 23, 0), 0 6px 6px -3px rgba(23, 23, 23, 0), 0 3px 3px -1.5px rgba(23, 23, 23, 0), 0 1px 1px -0.5px rgba(23, 23, 23, 0), 0 0 0 1px rgba(23, 23, 23, 0.08), 0 -1px 1px -0.5px rgba(23, 23, 23, 0.06) inset;
+  --shadow-complex-9: 0 80px 40px -20px rgba(23, 23, 23, 0.06), 0 40px 40px -20px rgba(23, 23, 23, 0.06), 0 10px 10px -5px rgba(23, 23, 23, 0.06), 0 6px 6px -3px rgba(23, 23, 23, 0.04), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 6px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-complex-10: 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04);
+  --shadow-complex-11: 0 -1px 1px -0.5px rgba(23, 23, 23, 0.06) inset, 0 20px 20px -10px rgba(23, 23, 23, 0.04), 0 10px 10px -5px rgba(23, 23, 23, 0.04), 0 6px 6px -3px rgba(23, 23, 23, 0.04), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1px rgba(23, 23, 23, 0.04);
+  --shadow-custom-input: 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1px rgba(23, 23, 23, 0.08);
+  --shadow-custom-input-2: 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1px var(--color-bg-soft-200);
+  --shadow-custom-input-4: 0 3px 3px -1.5px rgba(23, 23, 23, 0.06), 0 1px 1px -0.5px rgba(23, 23, 23, 0.06), 0 0 0 1px rgba(23, 23, 23, 0.02);
+  --shadow-custom-input-active: 0 6px 6px -3px rgba(23, 23, 23, 0.02), 0 3px 3px -1.5px rgba(23, 23, 23, 0.04), 0 1px 1px -0.5px rgba(23, 23, 23, 0.04), 0 0 0 1.4px #335cff;
+  --shadow-gray-shadow: 0 0 0 1px rgba(23, 23, 23, 0.08);
+  --color-primary-alpha-24: #086b3a3d;
+  --color-primary-alpha-16: #086b3a29;
+  --color-brand-soft: var(--color-unsua-verde-claro);
+  --shadow-card: 0 1px 2px 0 #11382d0a, 0 0 0 1px #11382d0f;
+  --shadow-card-raised: 0 12px 24px -12px #11382d29, 0 2px 4px 0 #11382d0f, 0 0 0 1px #11382d0f;
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-fill: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0));
+  --glass-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.8), 0 0 0 1px rgb(17 56 45 / 0.08), 0 1px 2px 0 rgb(17 56 45 / 0.06);
+  --unsua-banda-cielo: linear-gradient(100deg, #fcfefb 0%, #f4fbf6 56%, #fef8e9 100%);
+  --unsua-banda-sol: #fde4a3;
+  --unsua-banda-monte-1: #d9ebdd;
+  --unsua-banda-monte-2: #a7d4a0;
+  --unsua-banda-monte-3: #075735;
+  --unsua-cielo: #edf3f9;
+  --unsua-cielo-nube: #ffffff;
+  --unsua-cielo-azul: #cfe0f3;
+  --unsua-cielo-sol: #fde7b0;
+  --unsua-cielo-trazo: #11382d59;
+}

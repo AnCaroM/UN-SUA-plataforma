@@ -1,0 +1,13 @@
+/* Colores y recursos oficiales UNSUA */
+:root {
+  --unsua-verde: #086B3A;
+  --unsua-verde-oscuro: #075735;
+  --unsua-verde-claro: #299A31;
+  --unsua-azul: #075FC3;
+  --unsua-azul-claro: #0788E8;
+  --unsua-amarillo: #FFC324;
+  --unsua-naranja: #FF9410;
+  --unsua-fondo: #F8FAF7;
+  --unsua-texto: #11382D;
+  --unsua-font: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}

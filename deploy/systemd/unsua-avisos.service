@@ -1,0 +1,19 @@
+[Unit]
+Description=UN-SUA avisos de desconexión (WhatsApp y correo)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=un-sua
+WorkingDirectory=/home/un-sua/UN-SUA
+# Destinatarios y correo en data/avisos.json (ver docs/avisos.md).
+ExecStart=/home/un-sua/UN-SUA/.venv/bin/python -m unsua.avisos --servicio
+Restart=on-failure
+RestartSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

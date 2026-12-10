@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "UN-SUA: pruebas",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "UN-SUA: comprobar captura SAJ (sin conectar al dispositivo)",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "unsua.saj",
+        "read",
+        "--hours",
+        "1"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

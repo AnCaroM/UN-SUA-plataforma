@@ -1,0 +1,18 @@
+[Unit]
+Description=UN-SUA Next.js dashboard
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=un-sua
+WorkingDirectory=/home/un-sua/UN-SUA/web
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=512
+ExecStart=/usr/bin/node /home/un-sua/UN-SUA/web/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
